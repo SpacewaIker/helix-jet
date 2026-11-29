@@ -18,7 +18,6 @@ import io.github.spacewaiker.helixjet.input.HJInputHandler
 import io.github.spacewaiker.helixjet.treesitter.HJSyntaxLoader
 import io.github.spacewaiker.helixjet.ui.HJJumpLabelOverlay
 import io.github.spacewaiker.helixjet.ui.HJStatusBarFileTypeWidget
-import java.awt.event.MouseWheelListener
 
 private val JUMP_OVERLAY_KEY = Key.create<HJJumpLabelOverlay>("helixjet.gotoword.inlays")
 
@@ -175,7 +174,7 @@ class HJEditor(
             for (change in changes) {
                 when (change) {
                     is HJChange.Insert -> {
-                        if (change.at < 0 || change.at >= editor.document.textLength) {
+                        if (change.at < 0 || change.at > editor.document.textLength) {
                             logger.warn("Attempted to apply HJChange.Insert at offset ${change.at}. Document length is ${editor.document.textLength}.")
                             continue
                         }
@@ -183,8 +182,8 @@ class HJEditor(
                     }
 
                     is HJChange.Replace -> {
-                        if (change.from < 0 || change.from >= editor.document.textLength
-                            || change.to < 0 || change.to >= editor.document.textLength) {
+                        if (change.from < 0 || change.from > editor.document.textLength
+                            || change.to < 0 || change.to > editor.document.textLength) {
                             logger.warn("Attempted to apply HJChange.Replace in offset range [${change.from}, ${change.to}]. Document length is ${editor.document.textLength}.")
                             continue
                         }
@@ -192,8 +191,8 @@ class HJEditor(
                     }
 
                     is HJChange.Delete -> {
-                        if (change.from < 0 || change.from >= editor.document.textLength
-                            || change.to < 0 || change.to >= editor.document.textLength) {
+                        if (change.from < 0 || change.from > editor.document.textLength
+                            || change.to < 0 || change.to > editor.document.textLength) {
                             logger.warn("Attempted to apply HJChange.Delete in offset range [${change.from}, ${change.to}]. Document length is ${editor.document.textLength}.")
                             continue
                         }
