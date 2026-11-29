@@ -2320,7 +2320,7 @@ private fun diagnosticPicker(cx: HJActionContext) {
                 else -> ""
             }
 
-            1 -> highlightInfo.description
+            1 -> highlightInfo.description ?: ""
             else -> ""
         }
     }
